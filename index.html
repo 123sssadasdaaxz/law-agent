@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>法律智能检索助手</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f6f7f9;
+      padding: 40px;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 12px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    pre {
+      white-space: pre-wrap;
+      background: #f0f0f0;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>法律智能检索助手</h2>
+    <p>请输入你的法律问题：</p>
+
+    <textarea id="question" placeholder="例如：在校大学生出租银行卡，司法实践中是否可能不起诉？"></textarea>
+    <br />
+    <button onclick="submitQuestion()">开始分析</button>
+
+    <pre id="result"></pre>
+  </div>
+
+  <script>
+    async function submitQuestion() {
+      const question = document.getElementById("question").value;
+      const resultBox = document.getElementById("result");
+      resultBox.textContent = "分析中，请稍候…";
+
+      try {
+        const response = await fetch(
+          "https://inger-nonpigmented-unextendedly.ngrok-free.dev/webhook/page",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ task: question })
+          }
+        );
+
+        const text = await response.text();
+        resultBox.textContent = text;
+      } catch (e) {
+        resultBox.textContent = "请求失败，请稍后再试";
+      }
+    }
+  </script>
+</body>
+</html>
